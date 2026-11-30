@@ -271,6 +271,89 @@ const LabAssistant = () => {
 
           <div className="w-full max-w-md bg-gradient-to-b from-slate-900 to-slate-950 border-l-2 border-emerald-500/30 h-full p-6 relative z-10 flex flex-col shadow-2xl text-white overflow-y-auto">
 
+
+
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-slate-800 pb-5 mb-5">
+              <div className="flex items-center gap-3">
+                <div className="bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
+                  <Activity className="text-emerald-400 animate-pulse" size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-serif font-bold text-slate-100">Lab Analysis Terminal</h3>
+                  <p className="text-[9px] font-mono text-emerald-400 tracking-widest uppercase mt-0.5">● Status: Connected Live</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={fetchData}
+                  title="Refresh"
+                  disabled={loading}
+                  className="p-2 text-slate-400 hover:text-emerald-400 hover:bg-slate-800 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
+                </button>
+
+                <button
+                  onClick={() => { setShowLogin(v => !v); setKeyError(false); setAdminKey(''); }}
+                  title="Admin authorization gate"
+                  className="p-2 px-3 bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 rounded-xl transition-colors cursor-pointer flex items-center gap-2 text-[11px] font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] active:scale-95"
+                >
+                  <LogIn size={15} className="shrink-0" />
+                  <span className="font-bold">ADMIN PORTAL</span>
+                </button>
+
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Admin login panel */}
+            {showLogin && (
+              <div className="mb-5 bg-slate-950 border border-emerald-500/30 p-4 rounded-xl">
+                <p className="text-[10px] font-mono font-bold text-slate-400 tracking-wider uppercase mb-2">Admin Authorization</p>
+                <div className="flex gap-2">
+                  <input
+                    type="password"
+                    placeholder="Enter passkey"
+                    value={adminKey}
+                    autoFocus
+                    onChange={e => { setAdminKey(e.target.value); setKeyError(false); }}
+                    onKeyDown={e => e.key === 'Enter' && verifyAdmin()}
+                    className="flex-1 bg-slate-900 border border-slate-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs font-mono text-white outline-none transition-colors"
+                  />
+                  <button
+                    onClick={verifyAdmin}
+                    className="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-lg text-xs font-mono font-bold text-white uppercase tracking-wider cursor-pointer transition-colors"
+                  >
+                    Enter
+                  </button>
+                </div>
+                {keyError && <p className="text-[10px] font-mono text-rose-400 mt-1.5">✕ Invalid passkey. Access denied.</p>}
+              </div>
+            )}
+
+            {/* Fetch error banner */}
+            {fetchError && (
+              <div className="mb-5 bg-rose-950/20 border border-rose-500/30 p-3 rounded-xl flex items-center gap-2 text-[11px] font-mono text-rose-300">
+                <AlertTriangle size={13} className="shrink-0" />
+                {fetchError}
+              </div>
+            )}
+
+            {/* Last refreshed */}
+            {lastRefreshed && (
+              <p className="text-[9px] font-mono text-slate-500 mb-4 flex items-center gap-1">
+                <Clock size={9} />
+                Last synced {lastRefreshed.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
+              </p>
+            )}
+
             {/* ───────── PERMANENT SMAF NEWS ANNOUNCEMENT ───────── */}
             <section
               aria-label="FSSAI licence renewal announcement"
@@ -374,87 +457,6 @@ const LabAssistant = () => {
               <div className="h-1 bg-gradient-to-r from-emerald-900 via-emerald-400 to-emerald-900" />
             </section>
             {/* ───────── END PERMANENT SMAF NEWS ANNOUNCEMENT ───────── */}
-
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-5 mb-5">
-              <div className="flex items-center gap-3">
-                <div className="bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
-                  <Activity className="text-emerald-400 animate-pulse" size={20} />
-                </div>
-                <div>
-                  <h3 className="text-base font-serif font-bold text-slate-100">Lab Analysis Terminal</h3>
-                  <p className="text-[9px] font-mono text-emerald-400 tracking-widest uppercase mt-0.5">● Status: Connected Live</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={fetchData}
-                  title="Refresh"
-                  disabled={loading}
-                  className="p-2 text-slate-400 hover:text-emerald-400 hover:bg-slate-800 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
-                </button>
-
-                <button
-                  onClick={() => { setShowLogin(v => !v); setKeyError(false); setAdminKey(''); }}
-                  title="Admin authorization gate"
-                  className="p-2 px-3 bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 hover:text-white hover:bg-emerald-600 hover:border-emerald-500 rounded-xl transition-colors cursor-pointer flex items-center gap-2 text-[11px] font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] active:scale-95"
-                >
-                  <LogIn size={15} className="shrink-0" />
-                  <span className="font-bold">ADMIN PORTAL</span>
-                </button>
-
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* Admin login panel */}
-            {showLogin && (
-              <div className="mb-5 bg-slate-950 border border-emerald-500/30 p-4 rounded-xl">
-                <p className="text-[10px] font-mono font-bold text-slate-400 tracking-wider uppercase mb-2">Admin Authorization</p>
-                <div className="flex gap-2">
-                  <input
-                    type="password"
-                    placeholder="Enter passkey"
-                    value={adminKey}
-                    autoFocus
-                    onChange={e => { setAdminKey(e.target.value); setKeyError(false); }}
-                    onKeyDown={e => e.key === 'Enter' && verifyAdmin()}
-                    className="flex-1 bg-slate-900 border border-slate-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs font-mono text-white outline-none transition-colors"
-                  />
-                  <button
-                    onClick={verifyAdmin}
-                    className="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-lg text-xs font-mono font-bold text-white uppercase tracking-wider cursor-pointer transition-colors"
-                  >
-                    Enter
-                  </button>
-                </div>
-                {keyError && <p className="text-[10px] font-mono text-rose-400 mt-1.5">✕ Invalid passkey. Access denied.</p>}
-              </div>
-            )}
-
-            {/* Fetch error banner */}
-            {fetchError && (
-              <div className="mb-5 bg-rose-950/20 border border-rose-500/30 p-3 rounded-xl flex items-center gap-2 text-[11px] font-mono text-rose-300">
-                <AlertTriangle size={13} className="shrink-0" />
-                {fetchError}
-              </div>
-            )}
-
-            {/* Last refreshed */}
-            {lastRefreshed && (
-              <p className="text-[9px] font-mono text-slate-500 mb-4 flex items-center gap-1">
-                <Clock size={9} />
-                Last synced {lastRefreshed.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
-              </p>
-            )}
 
             {/* SECTION 1: INTERNAL PRODUCTION ANALYSIS (SINGLE LOT DATA) */}
             <section className="mb-5">
