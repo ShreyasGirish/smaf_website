@@ -58,7 +58,7 @@ const Quality: React.FC = () => {
       regNo: 'License No: 11224999000900',
       scope: 'Central Government General Manufacturing (20 MT / Day Capacity)',
       badge: 'Central Authority',
-      expiry: 'Valid thru Dec 09, 2026',
+      expiry: 'Valid thru Dec 12, 2027',
       icon: <CheckSquare size={24} className="text-emerald-400" />
     },
     {
