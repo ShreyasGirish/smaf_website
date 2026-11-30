@@ -354,109 +354,87 @@ const LabAssistant = () => {
               </p>
             )}
 
-            {/* ───────── PERMANENT SMAF NEWS ANNOUNCEMENT ───────── */}
-            <section
+            {/* ───────── PERMANENT SMAF FSSAI NEWS CARD ───────── */}
+            <div
               aria-label="FSSAI licence renewal announcement"
-              className="mb-5 overflow-hidden rounded-xl border border-emerald-400/30 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 shadow-lg"
+              className="mb-5 w-full rounded-xl border border-emerald-400/40 p-4"
+              style={{
+                display: 'block',
+                position: 'relative',
+                flex: 'none',
+                minHeight: '220px',
+                height: 'auto',
+                overflow: 'visible',
+                background: 'linear-gradient(135deg, #052e24 0%, #0f172a 58%, #020617 100%)',
+                color: '#ffffff',
+                boxShadow: '0 0 22px rgba(16,185,129,0.14)',
+              }}
             >
-              {/* News header */}
-              <div className="flex items-center justify-between border-b border-emerald-400/20 bg-emerald-500/10 px-4 py-2.5">
+              <div className="mb-3 flex items-center justify-between border-b border-emerald-400/20 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   <span className="text-[10px] font-mono font-black tracking-[0.2em] text-emerald-300">
                     SMAF NEWS
                   </span>
                 </div>
-
-                {/* Permanent NEW badge: no dismissal or viewed-state logic */}
-                <span className="animate-pulse rounded-md bg-rose-600 px-2.5 py-1 text-[9px] font-black tracking-widest text-white shadow-lg">
+                <span
+                  className="rounded-md px-3 py-1 text-[10px] font-black tracking-widest text-white"
+                  style={{ backgroundColor: '#e11d48', display: 'inline-block' }}
+                >
                   NEW
                 </span>
               </div>
 
-              <div className="p-4">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-emerald-400">
-                    Regulatory Announcement
-                  </span>
-                  <span className="text-[9px] font-mono text-slate-500">
-                    27 NOVEMBER 2026
-                  </span>
+              <p className="mb-1 text-[9px] font-mono font-bold uppercase tracking-widest text-emerald-300">
+                Regulatory Announcement · 27 November 2026
+              </p>
+
+              <h3 className="mb-2 text-base font-bold leading-snug text-white">
+                FSSAI Central Licence Renewed Successfully
+              </h3>
+
+              <p className="mb-4 text-[11px] leading-relaxed text-slate-200">
+                Sri Mookambika Agro Foods LLP has renewed its Central Food Safety Licence under the Food Safety and Standards Act, 2006.
+              </p>
+
+              <div className="rounded-lg border border-emerald-400/25 p-3" style={{ backgroundColor: 'rgba(2,6,23,0.72)' }}>
+                <div className="mb-3">
+                  <p className="text-[9px] font-mono uppercase tracking-widest text-slate-400">
+                    FSSAI Licence Number
+                  </p>
+                  <p className="mt-1 text-sm font-mono font-bold tracking-wider text-white">
+                    11224999000900
+                  </p>
                 </div>
 
-                <h3 className="text-base font-bold leading-snug text-white">
-                  FSSAI Central Licence Renewed Successfully!
-                </h3>
-
-                <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
-                  Sri Mookambika Agro Foods LLP has successfully renewed its
-                  Central Food Safety Licence under the Food Safety and
-                  Standards Act, 2006, reaffirming its commitment to food
-                  safety and regulatory compliance.
-                </p>
-
-                {/* Official licence details */}
-                <div className="mt-4 space-y-3 rounded-lg border border-emerald-400/20 bg-slate-950/60 p-3">
-                  <div>
-                    <p className="text-[9px] font-mono uppercase tracking-widest text-slate-500">
-                      FSSAI Licence Number
-                    </p>
-                    <p className="mt-1 font-mono text-sm font-bold tracking-wider text-white">
-                      11224999000900
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-slate-800 pt-3">
-                    <span className="text-[10px] text-slate-400">
-                      Licence Category
-                    </span>
-                    <span className="text-[10px] font-mono font-bold text-white">
-                      CENTRAL LICENCE
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-slate-800 pt-3">
-                    <span className="text-[10px] text-slate-400">
-                      Business Type
-                    </span>
-                    <span className="text-[10px] font-mono font-bold text-white">
-                      MANUFACTURER
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-slate-800 pt-3">
-                    <span className="text-[10px] text-slate-400">
-                      Renewal Issued
-                    </span>
-                    <span className="text-[10px] font-mono text-white">
-                      27 NOV 2026
-                    </span>
-                  </div>
-
-                  <div className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 p-3">
-                    <p className="text-[9px] font-mono font-bold uppercase tracking-widest text-emerald-300">
-                      Licence Valid Until
-                    </p>
-                    <p className="mt-1 text-lg font-black tracking-wide text-emerald-400">
-                      09 DEC 2027
-                    </p>
-                    <p className="mt-1 text-[9px] text-emerald-200/60">
-                      Validity as stated on renewed Form C
-                    </p>
-                  </div>
+                <div className="flex items-center justify-between border-t border-slate-700 py-2">
+                  <span className="text-[10px] text-slate-300">Licence Category</span>
+                  <span className="text-[10px] font-mono font-bold text-white">CENTRAL LICENCE</span>
                 </div>
 
-                <p className="mt-3 text-[9px] font-mono text-slate-500">
-                  Issued by Food Safety and Standards Authority of India
-                </p>
+                <div className="flex items-center justify-between border-t border-slate-700 py-2">
+                  <span className="text-[10px] text-slate-300">Renewal Issued</span>
+                  <span className="text-[10px] font-mono text-white">27 NOV 2026</span>
+                </div>
+
+                <div className="mt-1 rounded-md border border-emerald-400/30 p-3" style={{ backgroundColor: 'rgba(16,185,129,0.12)' }}>
+                  <p className="text-[9px] font-mono font-bold uppercase tracking-widest text-emerald-200">
+                    Licence Valid Until
+                  </p>
+                  <p className="mt-1 text-xl font-black tracking-wide text-emerald-300">
+                    09 DEC 2027
+                  </p>
+                  <p className="mt-1 text-[9px] text-emerald-100/70">
+                    As stated on the renewed Form C
+                  </p>
+                </div>
               </div>
 
-              <div className="h-1 bg-gradient-to-r from-emerald-900 via-emerald-400 to-emerald-900" />
-            </section>
-            {/* ───────── END PERMANENT SMAF NEWS ANNOUNCEMENT ───────── */}
+              <p className="mt-3 text-[9px] font-mono text-slate-400">
+                Issued by Food Safety and Standards Authority of India
+              </p>
+            </div>
+            {/* ───────── END PERMANENT SMAF FSSAI NEWS CARD ───────── */}
 
             {/* SECTION 1: INTERNAL PRODUCTION ANALYSIS (SINGLE LOT DATA) */}
             <section className="mb-5">
